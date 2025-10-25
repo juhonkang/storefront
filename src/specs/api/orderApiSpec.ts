@@ -30,7 +30,7 @@ describe('Orders API Endpoints', () => {
 
   const order = {
     quantity: 1,
-    status: 'pending',
+    status: 'active',
   } as Order;
 
   beforeAll(async () => {
@@ -53,7 +53,7 @@ describe('Orders API Endpoints', () => {
       order.id = res.body.data.order.id;
       expect(res.status).toBe(200);
       expect(res.body.data.order.quantity).toBe(1);
-      expect(res.body.data.order.status).toBe('pending');
+      expect(res.body.data.order.status).toBe('active');
     });
 
     it('should get order info', async () => {
@@ -62,7 +62,7 @@ describe('Orders API Endpoints', () => {
         .set('Authorization', `Bearer ${token}`);
       expect(res.status).toBe(200);
       expect(res.body.data.order.quantity).toBe(1);
-      expect(res.body.data.order.status).toBe('pending');
+      expect(res.body.data.order.status).toBe('active');
     });
 
     it('should get list of orders', async () => {
@@ -78,14 +78,14 @@ describe('Orders API Endpoints', () => {
         .set('Authorization', `Bearer ${token}`)
         .send({
           quantity: 2,
-          status: 'completed',
+          status: 'complete',
         });
       expect(res.status).toBe(200);
 
       const { quantity, status } = res.body.data.updateOrder;
 
       expect(quantity).toBe(2);
-      expect(status).toBe('completed');
+      expect(status).toBe('complete');
     });
 
     it('should delete order', async () => {

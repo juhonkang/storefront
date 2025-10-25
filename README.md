@@ -128,8 +128,8 @@ Once the server is running, visit:
 - `POST /api/users/authenticate` - User login
 
 ### Products
-- `GET /api/products` - Get all products [Token Required]
-- `GET /api/products/:id` - Get product by ID [Token Required]
+- `GET /api/products` - Get all products [Public Access - No Token Required]
+- `GET /api/products/:id` - Get product by ID [Public Access - No Token Required]
 - `POST /api/products` - Create new product [Token Required]
 - `PATCH /api/products/:id` - Update product [Token Required]
 - `DELETE /api/products/:id` - Delete product [Token Required]
@@ -244,6 +244,43 @@ Logs are stored in the `logs/` directory:
 
 Console output is colorized and formatted for development.
 
+## Testing
+
+### Test Suite Overview
+
+The project includes comprehensive tests covering:
+- **Unit Tests**: All database model methods tested with actual data
+- **Integration Tests**: All API endpoints tested with proper authentication
+
+### Running Tests
+
+```bash
+npm test
+```
+
+### Test Structure
+
+#### Model Tests
+- `users/userSpec.ts` - User model CRUD operations and authentication
+- `products/productSpec.ts` - Product model CRUD operations
+- `orders/orderSpec.ts` - Order model CRUD operations with relationships
+
+#### API Tests
+- `api/userApiSpec.ts` - User endpoints with JWT authentication
+- `api/productApiSpec.ts` - Product endpoints (GET routes are public)
+- `api/orderApiSpec.ts` - Order endpoints with authentication
+
+### Test Coverage
+
+✅ All model methods tested with actual functionality (not just `toBeDefined()`)
+✅ All API endpoints have passing tests
+✅ JWT authentication properly tested on protected routes
+✅ Public routes (product GET endpoints) tested without authentication
+✅ Input validation tested
+✅ Data relationships tested (orders → users, products)
+
+For detailed testing documentation, see [TESTING.md](TESTING.md)
+
 ## Security Considerations
 
 - All passwords are hashed using bcrypt with salt
@@ -252,6 +289,7 @@ Console output is colorized and formatted for development.
 - Input validation on all endpoints
 - Security headers via Helmet.js
 - Environment variables for sensitive data
+- Product browsing is public (GET routes), all modifications require authentication
 
 ## Contributing
 

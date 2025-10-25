@@ -6,7 +6,7 @@ const pool = new Pool({
   port: parseInt(configEnv.DBPORT as string),
   database: configEnv.DATABASE,
   user: configEnv.USER,
-  password: configEnv.PASSWORD,
+  password: String(configEnv.PASSWORD),
 });
 
 export default pool;

@@ -22,15 +22,11 @@ const routes = Router();
  * /api/products:
  *   get:
  *     summary: Get all products
- *     description: Retrieve a list of all products (requires authentication)
+ *     description: Retrieve a list of all products (public access)
  *     tags: [Products]
- *     security:
- *       - bearerAuth: []
  *     responses:
  *       200:
  *         description: List of products
- *       401:
- *         description: Unauthorized
  *   post:
  *     summary: Create a new product
  *     description: Add a new product to the catalog (requires authentication)
@@ -51,7 +47,7 @@ const routes = Router();
  */
 routes
   .route('/')
-  .get(authenticationMiddleware, controller.getProducts)
+  .get(controller.getProducts)
   .post(authenticationMiddleware, createLimiter, productValidationRules.create, validateRequest, controller.create);
 
 /**
@@ -59,10 +55,8 @@ routes
  * /api/products/{id}:
  *   get:
  *     summary: Get product by ID
- *     description: Retrieve a specific product by ID (requires authentication)
+ *     description: Retrieve a specific product by ID (public access)
  *     tags: [Products]
- *     security:
- *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -108,7 +102,7 @@ routes
  */
 routes
   .route('/:id')
-  .get(authenticationMiddleware, idParamValidation, validateRequest, controller.getProduct)
+  .get(idParamValidation, validateRequest, controller.getProduct)
   .patch(authenticationMiddleware, idParamValidation, validateRequest, controller.update)
   .delete(authenticationMiddleware, idParamValidation, validateRequest, controller.deleteProduct);
 

@@ -44,9 +44,7 @@ describe('Product API Endpoints', () => {
     });
 
     it('should get product info', async () => {
-      const res = await request
-        .get(`/api/products/${product.id}`)
-        .set('Authorization', `Bearer ${token}`);
+      const res = await request.get(`/api/products/${product.id}`);
       expect(res.status).toBe(200);
       expect(res.body.data.product.name).toBe('ip16');
       expect(res.body.data.product.price).toBe(3000);
@@ -54,9 +52,7 @@ describe('Product API Endpoints', () => {
     });
 
     it('should get list of products', async () => {
-      const res = await request
-        .get('/api/products/')
-        .set('Authorization', `Bearer ${token}`);
+      const res = await request.get('/api/products/');
       expect(res.status).toBe(200);
     });
 
